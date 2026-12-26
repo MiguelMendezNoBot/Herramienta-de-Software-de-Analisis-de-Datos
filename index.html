@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de Mercado</title>
+    <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #2b2b2b;
+        }
+        #appContainer {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="appContainer"></div>
+
+    <script>
+        async function correrApp() {
+            await cheerpjInit({ version: 17 });
+            
+            // -1, -1 hace que CheerpJ se ajuste al 100% del contenedor padre
+            const container = document.getElementById("appContainer");
+            cheerpjCreateDisplay(-1, -1, container);
+            
+            await cheerpjRunJar("/app/Herramienta-de-Software-de-Analisis-de-Datos/Programa_Java.jar");
+        }
+        correrApp();
+    </script>
+</body>
+</html>
